@@ -1,8 +1,112 @@
-﻿@{
+@{
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-4">Welcome to University Library</h1>
+        <p class="lead mb-4">Discover millions of resources, manage your borrowing, and expand your knowledge.</p>
+        
+        @if (!User.Identity.IsAuthenticated)
+        {
+            <div class="mt-4">
+                <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg me-3">Become a Member</a>
+                <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-lg">Sign In</a>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row g-4">
+        <!-- New Arrivals -->
+        <div class="col-md-4">
+            <h3 class="section-title">New Arrivals</h3>
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            The Pragmatic Programmer
+                            <span class="badge bg-primary rounded-pill">New</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Clean Architecture
+                            <span class="badge bg-primary rounded-pill">New</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Design Patterns
+                            <span class="badge bg-primary rounded-pill">New</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Most Borrowed Books -->
+        <div class="col-md-4">
+            <h3 class="section-title">Most Borrowed</h3>
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Introduction to Algorithms</li>
+                        <li class="list-group-item">Code Complete</li>
+                        <li class="list-group-item">Refactoring</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="col-md-4">
+            <h3 class="section-title">Recommendations</h3>
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-3">Based on current trends in Software Engineering:</p>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Domain-Driven Design</li>
+                        <li class="list-group-item">C# 10 in a Nutshell</li>
+                        <li class="list-group-item">Pro ASP.NET Core 6</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Group Details Table -->
+    <div class="mt-5">
+        <h3 class="section-title">Group Details</h3>
+        <div class="table-responsive">
+            <table class="table table-custom table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Student ID</th>
+                        <th scope="col">Full Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">1</th>
+                        <td>S1234567</td>
+                        <td>Alice Smith</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">2</th>
+                        <td>S7654321</td>
+                        <td>Bob Jones</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">3</th>
+                        <td>S9876543</td>
+                        <td>Charlie Brown</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">4</th>
+                        <td>S3456789</td>
+                        <td>Diana Prince</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>
